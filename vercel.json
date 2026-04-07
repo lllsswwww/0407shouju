@@ -1,0 +1,18 @@
+{
+  // 强制所有链接跳转到主页面，避免预览链接失效
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }],
+  // 核心：禁用缓存 + 允许跨域，解决手机端问题
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        // 彻底禁用缓存，每次打开都是最新页面
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        // 允许跨域访问，解决手机端PDF插件加载失败
+        { "key": "Access-Control-Allow-Origin", "value": "*" },
+        // 优化加载速度
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ]
+}
